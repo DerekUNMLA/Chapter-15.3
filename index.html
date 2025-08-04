@@ -1,0 +1,266 @@
+<!DOCTYPE html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+  <meta charset="UTF-8">
+  <title>The Antibiotic Trials: Choose to Cure</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: sans-serif;
+      background-color: #f9fafb;
+      color: #1f2937;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 30px;
+    }
+
+    h1, h2 {
+      color: #0f172a;
+    }
+
+    .page {
+      display: none;
+      margin-top: 20px;
+      padding: 20px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .story {
+      background-color: #e0f2fe;
+      padding: 15px;
+      border-left: 5px solid #0284c7;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+
+    .options button {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 12px;
+      font-size: 1rem;
+      background-color: #38bdf8;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .options button:hover {
+      background-color: #0ea5e9;
+    }
+
+    .feedback {
+      margin-top: 15px;
+      padding: 15px;
+      border-radius: 8px;
+    }
+
+    .correct {
+      background-color: #dcfce7;
+      color: #166534;
+      border-left: 5px solid #22c55e;
+    }
+
+    .incorrect {
+      background-color: #fef9c3;
+      color: #92400e;
+      border-left: 5px solid #eab308;
+    }
+
+    .nav-btn {
+      margin-top: 20px;
+      background-color: #10b981;
+    }
+
+    .nav-btn:hover {
+      background-color: #059669;
+    }
+
+    .reset-btn {
+      background-color: #ef4444;
+    }
+
+    .reset-btn:hover {
+      background-color: #dc2626;
+    }
+
+    .congrats {
+      background-color: #ecfccb;
+      color: #365314;
+      padding: 18px;
+      margin-top: 20px;
+      border-left: 5px solid #84cc16;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>💊 The Antibiotic Trials: Choose to Cure</h1>
+    <p>You're the lead microbiologist at a cutting-edge hospital. Five patients. Five dangerous infections. One chance to choose the right cure.</p>
+
+    <!-- CASE PAGES -->
+    <div class="page active" id="case1">
+      <h2>Case 1: The Farmer’s Collapse 🧱</h2>
+      <div class="story">
+        A 42-year-old farmer collapsed after handling livestock. Blood tests show bacteria with thick, rigid cell walls. The infection is spreading fast.
+      </div>
+      <div class="options" id="options1"></div>
+      <div id="feedback1" class="feedback"></div>
+    </div>
+
+    <div class="page" id="case2">
+      <h2>Case 2: The Swimmer’s Rash 🌊</h2>
+      <div class="story">
+        A teenager presents with a painful rash after swimming in stagnant water. Cultures reveal a microbe with vulnerable membranes.
+      </div>
+      <div class="options" id="options2"></div>
+      <div id="feedback2" class="feedback"></div>
+    </div>
+
+    <div class="page" id="case3">
+      <h2>Case 3: The Typist’s Fever ✍️</h2>
+      <div class="story">
+        A court stenographer complains of headaches, fever, and fatigue. Bacterial analysis shows high RNA polymerase activity. Time is ticking.
+      </div>
+      <div class="options" id="options3"></div>
+      <div id="feedback3" class="feedback"></div>
+    </div>
+
+    <div class="page" id="case4">
+      <h2>Case 4: The Chef’s Cut 🍽️</h2>
+      <div class="story">
+        A chef cuts his hand prepping fish. The wound swells, and cultures show bacteria producing proteins at extreme rates.
+      </div>
+      <div class="options" id="options4"></div>
+      <div id="feedback4" class="feedback"></div>
+    </div>
+
+    <div class="page" id="case5">
+      <h2>Case 5: The Botanist’s Breath 🌿</h2>
+      <div class="story">
+        A field botanist returns from the tropics with shortness of breath. Bacteria isolated from her lungs rely on a unique enzyme not found in humans.
+      </div>
+      <div class="options" id="options5"></div>
+      <div id="feedback5" class="feedback"></div>
+      <div id="congrats" class="congrats hidden">
+        🎉 Congratulations, Doctor! You've survived The Antibiotic Trials and cured every case without breaking a sweat. Big Pharma who?
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="options">
+      <button class="nav-btn" id="nextBtn" onclick="nextCase()">➡️ Next Case</button>
+      <button class="reset-btn" onclick="resetAll()">🔄 Reset All</button>
+    </div>
+  </div>
+
+  <script>
+    let currentPage = 1;
+    const totalCases = 5;
+
+    const correctAnswers = {
+      1: 'penicillin',
+      2: 'polymyxin',
+      3: 'rifamycin',
+      4: 'streptomycin',
+      5: 'sulfanilamide'
+    };
+
+    const hints = {
+      penicillin: "💡 Penicillin targets cell walls.",
+      polymyxin: "💡 Polymyxin disrupts bacterial membranes.",
+      rifamycin: "💡 Rifamycin blocks bacterial RNA transcription.",
+      streptomycin: "💡 Streptomycin blocks bacterial ribosomes.",
+      sulfanilamide: "💡 Sulfanilamide inhibits bacterial enzymes."
+    };
+
+    const antibiotics = ['penicillin', 'polymyxin', 'rifamycin', 'streptomycin', 'sulfanilamide'];
+    const displayNames = {
+      penicillin: 'Penicillin',
+      polymyxin: 'Polymyxin',
+      rifamycin: 'Rifamycin',
+      streptomycin: 'Streptomycin',
+      sulfanilamide: 'Sulfanilamide'
+    };
+
+    function shuffle(array) {
+      let a = [...array];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function createOptions(caseNum) {
+      const container = document.getElementById(`options${caseNum}`);
+      const shuffled = shuffle(antibiotics);
+      container.innerHTML = '';
+      shuffled.forEach(drug => {
+        const btn = document.createElement('button');
+        btn.textContent = displayNames[drug];
+        btn.onclick = () => answer(caseNum, drug);
+        container.appendChild(btn);
+      });
+    }
+
+    function answer(caseNumber, selected) {
+      const feedbackEl = document.getElementById(`feedback${caseNumber}`);
+      if (selected === correctAnswers[caseNumber]) {
+        feedbackEl.textContent = "✅ Correct! You chose the right antibiotic.";
+        feedbackEl.className = "feedback correct";
+        if (caseNumber === totalCases) {
+          document.getElementById("nextBtn").style.display = "none";
+          document.getElementById("congrats").classList.remove("hidden");
+        }
+      } else {
+        feedbackEl.textContent = `❌ Not quite. ${hints[selected]}`;
+        feedbackEl.className = "feedback incorrect";
+      }
+    }
+
+    function nextCase() {
+      document.getElementById(`case${currentPage}`).classList.remove("active");
+      currentPage++;
+      if (currentPage <= totalCases) {
+        document.getElementById(`case${currentPage}`).classList.add("active");
+        window.scrollTo(0, 0);
+      }
+    }
+
+    function resetAll() {
+      for (let i = 1; i <= totalCases; i++) {
+        document.getElementById(`case${i}`).classList.remove("active");
+        document.getElementById(`feedback${i}`).textContent = "";
+        document.getElementById(`feedback${i}`).className = "feedback";
+        document.getElementById(`congrats`).classList.add("hidden");
+      }
+      document.getElementById("case1").classList.add("active");
+      document.getElementById("nextBtn").style.display = "inline-block";
+      currentPage = 1;
+      window.scrollTo(0, 0);
+    }
+
+    // Initialize options on load
+    for (let i = 1; i <= totalCases; i++) {
+      createOptions(i);
+    }
+  </script>
+
+
+
+</body></html>
